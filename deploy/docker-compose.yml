@@ -1,0 +1,17 @@
+services:
+  patient-manager:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    container_name: ophthalmology-patient-manager
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - TZ=Asia/Shanghai
+      - DB_PATH=/app/data/clinic_patients.db
+      # 建议修改为你自己的强随机访问密钥（Web 端与 PySide6 桌面端填入同一 Token）
+      - API_TOKEN=change_this_to_a_strong_secret_token
+    volumes:
+      # 挂载到 NAS 本地卷目录（避免放在远程 SMB/NFS 挂载盘上以防 SQLite 锁异常）
+      - ./data:/app/data
